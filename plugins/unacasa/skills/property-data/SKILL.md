@@ -52,5 +52,3 @@ Without a sign-in, the tools answer 20 calls a day. A free unacasa account gives
 - "Income and rents of Chamberí" → `find_place` (name `Chamberí`, kind `district`) → `get_place_facts` with the `place_id`.
 - "What is the transfer tax if I buy this flat for 320 000 €?" → the unit reference from `search` (entity `unit`, filter `parcel_ref`) → `get_transfer_tax` with `ref` and `price` → the territory, the tax base, the amount and the effective rate. Say that it is an estimate, not a tax assessment, and that the reductions for the buyer are listed, not applied.
 - "Towns of the province of Málaga under 20 000 inhabitants with high income and low prices" → `rank_places` (level `municipality`, within `/malaga`, max_population `20000`, indicators `NET_INCOME_PER_PERSON` and `PRICE_M2_EST:-1`).
-
-Documentation: https://unacasa.es/developers/en/ · Methods and sources: https://unacasa.es/ficha-tecnica/

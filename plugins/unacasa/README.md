@@ -1,8 +1,8 @@
 # unacasa.es: real estate data of Spain
 
-This plugin gives Claude the public facts of every property in Spain and an estimate of its sale value and rent, from [unacasa.es](https://unacasa.es). It has two parts:
+This plugin gives Claude the public facts of every property in Spain and an estimate of its sale value and rent, from unacasa.es. It has two parts:
 
-- the **unacasa connector** (the MCP server `https://mcp.unacasa.es/mcp`): 14 tools that only read data;
+- the **unacasa connector** (the unacasa MCP server): 14 tools that only read data;
 - the skill **property-data**: the method to use the tools correctly (find the cadastral reference first, ask for a selection of fields, report estimates with their range, keep the source of each figure).
 
 ## What you can ask
@@ -19,36 +19,27 @@ Coverage: all of Spain, 8 132 municipalities, about 53 million parcels and 83 mi
 
 The data comes from the Spanish cadastre and other official open sources. Each figure names its source and its licence. The estimates are the result of statistical models of unacasa. They are not an appraisal.
 
-## Install
+## How to get it
 
-In Claude Code:
-
-```
-claude plugin marketplace add unacasa/claude-plugin
-claude plugin install unacasa@unacasa
-```
-
-In Claude (chat) and Cowork: add the plugin from the plugin directory when it is listed there, then connect the unacasa connector on the page of the plugin.
+In Claude, Claude Code and Cowork: add the plugin from the plugin directory, then connect the unacasa connector on the page of the plugin.
 
 If you have the unacasa connector already, the plugin uses the same server: you see one set of tools.
 
 ## Tools
 
-`find_parcel`, `check_ref`, `get_parcel_facts`, `get_unit_facts`, `get_valuation`, `get_transfer_tax`, `get_climate`, `get_soil`, `find_place`, `get_place_facts`, `rank_places`, `search_fields`, `search`, `list_fields`. In Claude Code the skill is `/unacasa:property-data`; Claude also loads it by itself when a task names a Spanish address, a cadastral reference or a place.
+`find_parcel`, `check_ref`, `get_parcel_facts`, `get_unit_facts`, `get_valuation`, `get_transfer_tax`, `get_climate`, `get_soil`, `find_place`, `get_place_facts`, `rank_places`, `search_fields`, `search`, `list_fields`. Claude uses the skill **property-data** by itself when a task names a Spanish address, a cadastral reference or a place.
 
 ## Account and limits
 
-No account is necessary for the first 20 calls of a day. A free [unacasa account](https://unacasa.es/account/) gives 100 calls a day: sign in from the connector (OAuth; the plugin holds no key and no password). Paid plans have no daily limit.
+No account is necessary for the first 20 calls of a day. A free unacasa account gives 100 calls a day: sign in from the connector (OAuth; the plugin itself keeps no sign-in data). Paid plans have no daily limit.
 
 ## Data that the plugin sends
 
-The plugin has no code of its own, and it stores nothing on your computer. When Claude uses a tool, the arguments of the call (the address, the cadastral reference, the place name, the search filters) go to `mcp.unacasa.es`, with your IP address and, if you signed in, the access authorisation of your unacasa account. unacasa keeps the call records and the daily counters for 12 months. The plugin does not send your conversation or your files. Privacy policy: https://unacasa.es/privacidad/en/
+The plugin has no code of its own, and it stores nothing on your computer. When Claude uses a tool, the arguments of the call (the address, the cadastral reference, the place name, the search filters) go to the unacasa MCP server (mcp.unacasa.es), with your IP address and, if you signed in, the access authorisation of your unacasa account. unacasa keeps the call records and the daily counters for 12 months. The plugin does not send your conversation or your files. The privacy policy is linked on the page of the plugin.
 
 ## Documentation and support
 
-- Documentation of the API and the MCP server: https://unacasa.es/developers/en/
-- Methods and sources: https://unacasa.es/ficha-tecnica/
-- Support: https://unacasa.es/soporte/en/ or hola@unacasa.es (answer in 2 business days)
+The documentation of the API and the MCP server, the methods and sources, and the support contact are on the developer pages of unacasa.es, linked on the page of the plugin. Support answers in 2 business days.
 
 ## Licence
 
